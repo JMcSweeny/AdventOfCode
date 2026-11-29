@@ -1,5 +1,6 @@
 ﻿module Common
 
+open System
 open System.IO
     
 let readLines filePath =
@@ -26,4 +27,8 @@ let trim (s: string) = s.Trim()
 let contains (substring: string) (s: string) = s.Contains substring
 let indexOf (c: char) (s: string) = s.IndexOf c
     
+let (|Digit|_|) (c: char) =
+    match Char.IsDigit c with
+    | true -> Some (int c - int '0')
+    | false -> None
 
