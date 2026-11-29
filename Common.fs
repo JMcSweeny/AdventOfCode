@@ -22,10 +22,13 @@ type SolutionAttribute(year: int, day: int, part: int) =
     member this.Part = part
 
 let split (seperator: string) (s:string) = s.Split seperator
+let splitWhitespace (s: string) = s.Split(Array.empty<char>, StringSplitOptions.RemoveEmptyEntries)
 let replace (o: string) (n: string) (s: string) = s.Replace(o, n)
 let trim (s: string) = s.Trim()
 let contains (substring: string) (s: string) = s.Contains substring
 let indexOf (c: char) (s: string) = s.IndexOf c
+let indexOfString (str: string) (s: string) = s.IndexOf str
+let subString (index: int) (s: string) = s.Substring index 
     
 let (|Digit|_|) (c: char) =
     match Char.IsDigit c with
