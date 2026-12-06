@@ -2,14 +2,14 @@ module Solutions2026.Day4
 
 open Common
 
-let private tryBuildInstruction (barcode: string) (len: int) : option<list<char>> =
+let private tryBuildInstruction (barcode: string) (instructionLength: int) : option<list<char>> =
     let n = barcode.Length
 
     let slots =
-        [ 0 .. len - 1 ]
+        [ 0 .. instructionLength - 1 ]
         |> List.map (fun slot ->
             let forcedColors =
-                [ slot .. len .. n - 1 ]
+                [ slot .. instructionLength .. n - 1 ]
                 |> List.choose (fun idx ->
                     match barcode[idx] with
                     | '?' -> None

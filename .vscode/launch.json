@@ -6,7 +6,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "args": ["2026.3.2"],
+            "args": ["2026.5.1"],
             "program": "${workspaceFolder}/bin/Debug/net10.0/AdventOfCode.dll",
             "cwd": "${workspaceFolder}",
             "stopAtEntry": false,
